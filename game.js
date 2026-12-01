@@ -29,7 +29,7 @@ const rollButtonElement = document.querySelector("#roll-button");
 const dieBoxElement = document.querySelector("#die-box");
 var playerQuestionText = document.querySelector("#question-text");
 var questionCategoryElement = document.querySelector("#question-category");
-var questionAnswerElement = document.querySelector("#question-answer");
+var questionAnswerElement = document.querySelector("#question-answers");
 var feedbackElement = document.querySelector("#feedback");
 var questionPanelElement = document.querySelector("#question-panel");
 
@@ -80,6 +80,8 @@ function CreateBoard() {
 }
 
 async function RollDie() {
+    rollButtonElement.disabled = true;
+
     var diceResult = Math.floor(Math.random() * 6) + 1; 
 
     dieBoxElement.textContent = diceResult;
@@ -91,7 +93,7 @@ async function RollDie() {
     var currentCategory = CATEGORIES[gameState.player.position % CATEGORIES.length];
 
     try {
-        var questionData = await getQuestion(currentCateogry.id);
+        var questionData = await getQuestion(currentCategory.id);
         ShowQuestion(questionData);
     }
     catch (error) {
@@ -150,12 +152,24 @@ function ShowQuestion(questionData) {
         answerButton.classList = "answerButton";
         answerButton.innerHTML = answer;
 
-        answerButton.addEventListener("click", CheckAnswer(index, questionData));
+        answerButton.addEventListener("click", function() {CheckAnswer(index, questionData)});
 
         questionAnswerElement.append(answerButton);
     });
 }
 
 function CheckAnswer (selectedIndex, questionData) {
-
+    var answerButtons = document.querySelectorAll(".answerButton")
+    answerButtons.forEach((button) => {
+        button.disabled = true;
+    });
+    if (selectedIndex == questionData.correctAnswer) {
+        feedbackElement.innerHTML = "you got right cuh.";
+        gameState.player.collectedCategories.add(questionData.category);
+    }
+    else {    
+        feedbackElement.innerHTML = "bruh ur dumbass LMAO!";
+    }
+    feedbackElement.innerHTML = feedbackElement.innerHTML + " " + questionData.explanation; 
+    rollButtonElement.disabled = false;
 }

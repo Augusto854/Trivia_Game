@@ -95,3 +95,30 @@ body {
     place-items: center;
     position: absolute;
 }
+
+.question-panel {
+    background: white;
+    border-radius: 1rem;
+    padding: 1rem;
+}
+.question-text {
+    color: rgb(71, 6, 85);
+}
+
+.answerButton {
+    border-radius: 1rem;
+    border: 0.17rem solid rgb(71, 6, 85);
+    padding: 0.2rem;
+    margin-top: 0.2rem;
+}
+
+.question-answers {
+    display: grid;
+}
+
+.wrong {
+    background: rgb(229, 26, 77);
+}
+.correct {
+    background: rgb(18, 211, 76);
+}
